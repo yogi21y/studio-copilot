@@ -47,7 +47,7 @@ def load_settings() -> Settings:
     today_raw = os.environ.get("TODAY", "").strip()
     today = dt.date.fromisoformat(today_raw) if today_raw else dt.date.today()
     return Settings(
-        model=os.environ.get("MODEL", "claude-opus-5-5"),
+        model=os.environ.get("MODEL", "claude-opus-5-6"),
         effort=os.environ.get("MODEL_EFFORT", "medium"),
         daily_cap_usd=float(os.environ.get("DAILY_CAP_USD", "1.00")),
         hourly_limit=int(os.environ.get("HOURLY_LIMIT", "30")),

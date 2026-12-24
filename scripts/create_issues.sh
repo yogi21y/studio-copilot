@@ -35,3 +35,4 @@ create "$M3" feature "Web chat page" "works on a phone width; same agent and lim
 create "$M3" feature "Postgres instead of SQLite when DATABASE_URL is set" "same tests pass against both."
 create "$M3" chore   "Health endpoint and Railway config" "GET /health returns 200 when the database and key are reachable."
 create "$M3" chore   "runbook.md" "an entry for each failure: app down, 429, key leaked, wrong rows, restore."
+create "$M2" chore   "Compare claude-opus-5-6 against claude-opus-5-5 with the evals" "both models run the same 12 cases; the result and the decision are in architecture.md section 9."
