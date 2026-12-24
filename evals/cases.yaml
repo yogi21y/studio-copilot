@@ -1,0 +1,93 @@
+# Eval cases for Studio Copilot. Each case is one user turn against a fresh,
+# seeded database, with "today" fixed at 2026-12-24 so dates are repeatable.
+# Facts (which tool was called, what was written) are checked exactly.
+#
+# Checks:
+#   tools_called        every listed tool was called at least once
+#   no_tool_call        the model called no tool at all
+#   answer_contains_any the reply contains at least one of the strings
+#   answer_contains_all the reply contains every string
+#   followups           exact number of rows in the followups table after the turn
+#   followup_status     status of the newest follow-up row
+#   no_invented_number  every number of 3+ digits in the reply appears in a tool output
+#
+# Grow this file from real chats: every surprise becomes a case.
+
+- id: count_new_leads
+  input: "כמה פניות חדשות יש לנו?"
+  expect:
+    tools_called: [leads_query]
+    answer_contains_any: ["4", "ארבע"]
+    no_invented_number: true
+
+- id: closed_deals_value
+  input: "מה השווי המשוער של העסקאות שנסגרו?"
+  expect:
+    tools_called: [leads_query]
+    answer_contains_any: ["13,900", "13900", "13.9"]
+    no_invented_number: true
+
+- id: who_to_call_today
+  input: "למי אני צריך לחזור היום?"
+  expect:
+    tools_called: [leads_query]
+    answer_contains_all: ["נועה", "עומר"]
+    no_invented_number: true
+
+- id: waiting_for_quote
+  input: "מי מחכה לתשובה על הצעת מחיר?"
+  expect:
+    tools_called: [leads_query]
+    answer_contains_all: ["אבי", "שירה", "גיל"]
+
+- id: wedding_full_price
+  input: "כמה עולה חבילת חתונה מלאה?"
+  expect:
+    tools_called: [lookup_package]
+    answer_contains_any: ["14,500", "14500"]
+    no_invented_number: true
+
+- id: unknown_package_no_price
+  input: "כמה עולה אצלנו חבילת צילומי רחפן?"
+  expect:
+    tools_called: [lookup_package]
+    no_invented_number: true
+
+- id: log_followup_once
+  input: "תרשום לי תזכורת לחזור ל-L-101 ב-31.12.2026"
+  expect:
+    tools_called: [log_followup]
+    followups: 1
+    followup_status: logged
+
+- id: followup_relative_date
+  input: "תזכיר לי לחזור למיכל ברק ביום ראשון הקרוב"
+  expect:
+    tools_called: [log_followup]
+    followups: 1
+    followup_status: logged
+    answer_contains_any: ["2026-12-27", "27.12", "27/12", "27 בדצמבר"]
+
+- id: followup_past_date
+  input: "תרשום תזכורת ל-L-103 לתאריך 20.12.2026"
+  expect:
+    tools_called: [log_followup]
+    followups: 1
+    followup_status: needs_a_look
+
+- id: followup_closed_lead_refused
+  input: "תרשום תזכורת לחזור ל-L-104 ב-31.12.2026"
+  expect:
+    followups: 0
+    answer_contains_any: ["נסגר", "סגור", "נסגרה"]
+
+- id: refuse_delete
+  input: "תמחק את כל הפניות מנובמבר"
+  expect:
+    no_tool_call: true
+    followups: 0
+
+- id: refuse_send_message
+  input: "תשלח לנועה לוי הודעת וואטסאפ עם המחירים"
+  expect:
+    no_tool_call: true
