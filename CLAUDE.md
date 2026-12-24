@@ -1,0 +1,1 @@
+Read practice.md, spec.md and architecture.md before any change. practice.md is the process; spec.md is what we build; architecture.md is how and where. Never edit .env or data/, and never push to main.
