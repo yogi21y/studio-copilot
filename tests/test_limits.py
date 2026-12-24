@@ -49,4 +49,5 @@ def test_cost_table():
     assert cost_usd("claude-opus-5-5", 1_000_000, 0) == 4.00
     assert cost_usd("claude-opus-5-5", 0, 1_000_000) == 20.00
     assert cost_usd("claude-sonnet-5-5", 1_000_000, 1_000_000) == 12.00
+    assert cost_usd("claude-opus-5-6", 1_000_000, 1_000_000) == 24.00
     assert cost_usd("no-such-model", 1000, 1000) == 0.0

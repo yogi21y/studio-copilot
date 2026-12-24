@@ -9,6 +9,8 @@ import sys
 
 PRICES_PER_MTOK = {
     "claude-opus-5-5": (4.00, 20.00),
+    "claude-opus-5-6": (4.00, 20.00),  # same as 5.5, per the Console announcement (2026-12-24)
+    "claude-sonnet-5-6": (2.00, 10.00),  # same as 5.5, per the Console announcement (2026-12-24)
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
 }
