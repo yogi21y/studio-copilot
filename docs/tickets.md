@@ -32,3 +32,7 @@
 18. **Postgres instead of SQLite when DATABASE_URL is set** · feature · same tests pass against both.
 19. **Health endpoint and Railway config** · chore · GET /health returns 200 when the database and key are reachable.
 20. **runbook.md** · chore · an entry for each failure: app down, 429, key leaked, wrong rows, restore.
+
+## נוסף תוך כדי עבודה
+
+21. **Compare claude-opus-5-6 against claude-opus-5-5 with the evals** · chore · both models run the same 12 cases; the result and the decision are in architecture.md section 9.
